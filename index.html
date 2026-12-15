@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MineStrapt</title>
+<link rel="icon" href="dados/icone.png">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas { position: fixed; left: 0; top: 0; display: block; }
+  /* o mundo é desenhado pequeno e esticado com pixels grandes (igual ao Java)
+     e espelhado, porque no MineStrapt o +X fica do lado direito da tela */
+  #tela3d { image-rendering: pixelated; image-rendering: crisp-edges; transform: scaleX(-1); }
+  #telamaos { pointer-events: none; }
+  #telaui { cursor: default; }
+  #carregando { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff;
+    font: bold 24px "Courier New", monospace; background: #1a1208; }
+</style>
+</head>
+<body>
+  <canvas id="tela3d"></canvas>
+  <canvas id="telamaos"></canvas>
+  <canvas id="telaui"></canvas>
+  <input type="file" id="arquivoSkin" accept="image/png" style="display:none">
+  <div id="carregando">Carregando o MineStrapt...</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

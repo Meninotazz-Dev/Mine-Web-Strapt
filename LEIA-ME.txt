@@ -1,0 +1,88 @@
+=====================================================================
+  MINESTRAPT WEB 10.4  -  o MineStrapt inteiro no navegador!
+=====================================================================
+
+Tudo do MineStrapt em Java, com o mesmo visual (as texturas, os icones,
+as skins e os numeros vieram direto do jogo em Java):
+  * os 8 biomas, cavernas, minerios, agua, arvores e Santuarios Perdidos
+  * Nethermain e The Origin, portais, Cidadelas de Brasa e as torres
+  * sobrevivencia: vida, energia (raios), XP, quebrar com ferramentas
+  * inventario igual ao do Minecraft, bancada, fornalha, bau, livro de
+    receitas, altar runico com encantamentos, escudo, portas e camas
+  * todas as criaturas e o chefao PRIMUS DRACONICUS
+  * combate com recarga, critico, varrida, empurrao e PANCADA da clava
+  * skins (as 7 prontas ou a sua, em PNG 64 x 64)
+  * criativo com as abas, chat e os comandos (/ajuda)
+
+NOVIDADES DA VERSAO WEB
+  * VILAS: casas, ruas, poco e postes de luz (use /vila para achar a mais perto)
+  * ALDEOES: clique direito neles para fazer trocas
+  * GOLENS DE FERRO: protegem a vila (nao bata nos aldeoes!)
+  * CARGAS DE VENTO: clique direito para jogar. Empurra tudo e, jogada no
+    chao, da um super pulo sem machucar na queda.
+    Receita (bancada): 3 Algodao + 1 Fragmento de Cristal = 4 Cargas
+  * OVOS DE INVOCACAO de 14 criaturas (aba "Outros" do criativo, baus
+    antigos e trocas com os aldeoes). Clique direito num bloco para chocar.
+
+O QUE FICOU SO NO JAVA
+  * os mods (Criador de Mods e o Jonny's Grand Map) e o launcher.
+
+---------------------------------------------------------------------
+ 1) NA MESMA CASA (mesmo Wi-Fi)
+---------------------------------------------------------------------
+  Precisa do Node.js (versao LTS): https://nodejs.org
+  1. Clique duas vezes em Iniciar-Servidor.bat
+     (na 1a vez o Windows pergunta do Firewall: marque "Redes privadas"
+      e clique em "Permitir acesso")
+  2. Voce abre:     http://localhost:8080
+  3. Os amigos abrem o endereco de "Amigos no Wi-Fi", tipo
+                    http://192.168.0.10:8080
+  O mundo fica salvo no arquivo mundo.json.
+
+---------------------------------------------------------------------
+ 2) NA INTERNET, SEMPRE LIGADO, COM HTTPS (Cloudflare, gratis)
+---------------------------------------------------------------------
+  O jogo fica num site de verdade (https://minestrapt.SEU-NOME.workers.dev)
+  e funciona mesmo com o seu computador desligado. O mundo fica salvo
+  no Cloudflare.
+  Precisa: Node.js e uma conta gratis no Cloudflare
+  (https://dash.cloudflare.com/sign-up  -  peca ajuda de um adulto).
+  1. Clique duas vezes em Publicar-Cloudflare.bat
+  2. O navegador abre: entre na conta e clique em "Allow".
+  3. No fim aparece o endereco .workers.dev. Mande para os amigos!
+  Para atualizar o jogo depois de mudar o codigo: rode o .bat de novo.
+  (O plano gratis aguenta tranquilo um grupo de amigos jogando.)
+
+---------------------------------------------------------------------
+ 3) NA INTERNET, RAPIDINHO (tunel, sem conta)
+---------------------------------------------------------------------
+  1. Baixe "cloudflared-windows-amd64.exe" em
+     https://github.com/cloudflare/cloudflared/releases/latest
+     Renomeie para cloudflared.exe e coloque nesta pasta.
+  2. Ligue o Iniciar-Servidor.bat
+  3. Ligue o Internet-Tunel.bat e mande o https://....trycloudflare.com
+  So funciona enquanto o seu computador estiver ligado.
+
+---------------------------------------------------------------------
+ CONTROLES (iguais ao Java)
+---------------------------------------------------------------------
+  WASD andar   Espaco pular   Ctrl correr   Shift agachar   Setas olhar
+  Mouse esquerdo: quebrar/atacar   Mouse direito: colocar/usar/defender
+  E inventario   Q soltar item   F trocar de mao   1-9 / rodinha: barra
+  T ou Enter: chat   /  comando   F3 informacoes   F4 modo   F5 camera
+  F6 coordenadas   2x Espaco: voar (criativo)   Esc: pausa e opcoes
+
+---------------------------------------------------------------------
+ O CODIGO
+---------------------------------------------------------------------
+  publico/js/dados.js      blocos, itens, receitas, encantamentos (+ os novos)
+  publico/js/gerador.js    o mundo: biomas, cavernas, vilas, dimensoes
+  publico/js/render.js     o 3D (Three.js) com o visual do Java
+  publico/js/jogo.js       o jogador, inventario, combate, baus, fornalha
+  publico/js/criaturas.js  as criaturas, aldeoes, golens e o Primus
+  publico/js/ui.js         as telas: HUD, inventario, altar, chat, comandos
+  publico/js/rede.js       o WebSocket do navegador
+  servidor/sala.js         o cerebro do servidor (Node e Cloudflare)
+  servidor.js              servidor no seu computador (WebSocket feito a mao)
+  worker.js                servidor no Cloudflare (Durable Objects)
+  publico/dados/           texturas, icones e skins exportados do Java

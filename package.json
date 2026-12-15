@@ -1,0 +1,9 @@
+{
+  "name": "minestrapt-web",
+  "version": "10.4.0",
+  "description": "MineStrapt no navegador, para jogar com os amigos",
+  "type": "module",
+  "main": "servidor.js",
+  "scripts": { "start": "node servidor.js", "cloudflare": "npx wrangler deploy" },
+  "engines": { "node": ">=18" }
+}

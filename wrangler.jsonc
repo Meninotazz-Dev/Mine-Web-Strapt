@@ -1,0 +1,11 @@
+// Configuração do Cloudflare (o "npx wrangler deploy" lê este arquivo)
+{
+  "name": "minestrapt",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  // o site: tudo o que está na pasta "publico"
+  "assets": { "directory": "./publico", "binding": "ASSETS" },
+  // o objeto que guarda o mundo e os WebSockets
+  "durable_objects": { "bindings": [{ "name": "SALA", "class_name": "SalaMineStrapt" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SalaMineStrapt"] }]
+}
